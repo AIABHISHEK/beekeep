@@ -36,7 +36,7 @@ export function tabulatorForTableData(
   const { table, schema, ...tabulatorOptions } = options;
   const defaultOptions: Options = {
     persistence: {
-      columns: ["width", "visible"],
+      columns: ["width", "visible", "frozen"],
     },
     persistenceMode: "local",
     persistenceWriterFunc: (id: string, type: string, data: unknown) => {
