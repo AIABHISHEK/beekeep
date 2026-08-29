@@ -95,9 +95,56 @@ export function resizeAllColumnsToFitContentAction(table: Tabulator) {
   }
 }
 
+function getColumnFromArgs(a: any, b: any): ColumnComponent | null {
+  if (a && typeof a.getTable === "function") return a;
+  if (b && typeof b.getTable === "function") return b;
+  return a || b || null;
+}
+
+export const freezeColumn: ColumnMenuItem = {
+  label: (a: any, b: any) => {
+    const column = getColumnFromArgs(a, b);
+    const isFrozen = column?.getDefinition?.()?.frozen || (typeof column?.isFrozen === "function" && column.isFrozen());
+    return createMenuItem(isFrozen ? "Unfreeze column" : "Freeze column");
+  },
+  action: (a: any, b: any) => {
+    const column = getColumnFromArgs(a, b);
+    if (!column) return;
+    const isFrozen = column.getDefinition?.()?.frozen || (typeof column.isFrozen === "function" && column.isFrozen());
+    if (isFrozen) {
+      if (typeof column.unfreeze === "function") {
+        column.unfreeze();
+      } else {
+        column.updateDefinition({ frozen: false });
+      }
+    } else {
+      if (typeof column.freeze === "function") {
+        column.freeze();
+      } else {
+        column.updateDefinition({ frozen: true });
+      }
+    }
+  },
+};
+
+export const unfreezeColumn: ColumnMenuItem = {
+  label: createMenuItem("Unfreeze column"),
+  action: (a: any, b: any) => {
+    const column = getColumnFromArgs(a, b);
+    if (!column) return;
+    if (typeof column.unfreeze === "function") {
+      column.unfreeze();
+    } else {
+      column.updateDefinition({ frozen: false });
+    }
+  },
+};
+
 export const commonColumnMenu = [
   sortAscending,
   sortDescending,
+  { separator: true },
+  freezeColumn,
   { separator: true },
   resizeAllColumnsToMatch,
   resizeAllColumnsToFitContent,

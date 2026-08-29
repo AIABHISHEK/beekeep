@@ -19,6 +19,8 @@ import {
   copyRanges,
   copyActionsMenu,
   commonColumnMenu,
+  freezeColumn,
+  unfreezeColumn,
   resizeAllColumnsToFitContent,
   resizeAllColumnsToFixedWidth,
 } from "./menu";
@@ -58,6 +60,7 @@ export default Vue.extend({
       };
 
       const columnMenu = (event: Event, column: ColumnComponent) => {
+        const isFrozen = column.getDefinition().frozen || (typeof column.isFrozen === "function" && column.isFrozen());
         const defaultItems = [
           ...copyActionsMenu({
             // @ts-expect-error not fully typed
@@ -65,6 +68,8 @@ export default Vue.extend({
             table: this.name,
             schema: this.defaultSchema,
           }),
+          divider,
+          isFrozen ? unfreezeColumn : freezeColumn,
           divider,
           ...commonColumnMenu,
         ]

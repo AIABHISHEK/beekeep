@@ -36,6 +36,30 @@ export const hideColumn: ColumnMenuItem<ColumnComponent> = {
   handler: (_, column) => column.hide(),
 };
 
+export const freezeColumn: ColumnMenuItem<ColumnComponent> = {
+  label: "Freeze column",
+  id: "column-freeze",
+  handler: (_, column) => {
+    if (typeof column.freeze === "function") {
+      column.freeze();
+    } else {
+      column.updateDefinition({ frozen: true });
+    }
+  },
+};
+
+export const unfreezeColumn: ColumnMenuItem<ColumnComponent> = {
+  label: "Unfreeze column",
+  id: "column-unfreeze",
+  handler: (_, column) => {
+    if (typeof column.unfreeze === "function") {
+      column.unfreeze();
+    } else {
+      column.updateDefinition({ frozen: false });
+    }
+  },
+};
+
 export const resizeAllColumnsToMatch: ColumnMenuItem<ColumnComponent> = {
   label: "Resize all columns to match",
   id: "columns-resize-all-to-match",

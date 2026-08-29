@@ -22,7 +22,7 @@ export function tabulatorForTableData(
   const { rowHeaderOffset = 0 } = options;
   const defaultOptions: TabulatorOptions = {
     persistence: {
-      columns: ["width", "visible"],
+      columns: ["width", "visible", "frozen"],
     },
     persistenceMode: "local",
     renderHorizontal: "virtual",
